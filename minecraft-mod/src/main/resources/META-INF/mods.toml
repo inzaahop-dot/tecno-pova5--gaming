@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="pova5optimizer"
+version="1.0.0"
+displayName="POVA5 Ultimate Optimizer"
+authors="inzaahop-dot"
+description='''Client-side adaptive performance settings for Minecraft 1.20.1 Forge. Automatically tunes selected video options with conservative limits.'''
+
+[[dependencies.pova5optimizer]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.29,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pova5optimizer]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
