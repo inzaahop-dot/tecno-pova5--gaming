@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'dev.pova5'
-version = '1.0.0'
+version = '1.1.0'
 archivesBaseName = 'POVA5-Ultimate-Optimizer'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
