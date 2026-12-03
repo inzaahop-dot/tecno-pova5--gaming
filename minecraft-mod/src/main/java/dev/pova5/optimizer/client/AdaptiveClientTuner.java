@@ -94,7 +94,7 @@ public final class AdaptiveClientTuner {
         int x = 8;
         int y = 8;
         int color = 0xFFFFFF;
-        event.getGuiGraphics().drawString(mc.font, "POVA5 Optimizer 1.2.0", x, y, color, true);
+        event.getGuiGraphics().drawString(mc.font, "POVA5 Optimizer 1.3.0", x, y, color, true);
         event.getGuiGraphics().drawString(mc.font, "FPS: " + mc.getFps() + " | " + getHudLine(), x, y + 11, color, true);
         event.getGuiGraphics().drawString(mc.font, "Прорисовка: " + mc.options.renderDistance().get() + " чанков", x, y + 22, color, true);
         event.getGuiGraphics().drawString(mc.font, getStatusLine(), x, y + 33, color, true);
@@ -103,6 +103,10 @@ public final class AdaptiveClientTuner {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        // Only report the integrated single-player server. Dedicated-server timings
+        // are unrelated to this client's local world performance.
+        if (!event.getServer().isSingleplayer()) return;
+
         if (event.phase == TickEvent.Phase.START) {
             serverTickStartNanos = System.nanoTime();
         } else if (serverTickStartNanos != 0L) {
