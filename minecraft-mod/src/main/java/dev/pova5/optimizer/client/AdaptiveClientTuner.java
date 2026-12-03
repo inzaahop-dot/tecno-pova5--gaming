@@ -79,7 +79,6 @@ public final class AdaptiveClientTuner {
                     : (smoothedFps * 0.75f) + (lastSampledFps * 0.25f);
         }
 
-        updateIntegratedServerTelemetry(mc);
         if (!ClientSettings.isAutoEnabled()) {
             lastAction = "Автонастройка выключена";
             return;
