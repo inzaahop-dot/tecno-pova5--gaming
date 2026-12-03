@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.GraphicsStatus;
-import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -88,6 +88,21 @@ public final class AdaptiveClientTuner {
     }
 
     @SubscribeEvent
+    public static void onRenderGui(RenderGuiEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!ClientSettings.isHudEnabled() || mc.level == null || mc.player == null) return;
+
+        int x = 8;
+        int y = 8;
+        int color = 0xFFFFFF;
+        event.getGuiGraphics().drawString(mc.font, "POVA5 Optimizer 1.2.0", x, y, color, true);
+        event.getGuiGraphics().drawString(mc.font, "FPS: " + mc.getFps() + " | " + getHudLine(), x, y + 11, color, true);
+        event.getGuiGraphics().drawString(mc.font, "Прорисовка: " + mc.options.renderDistance().get() + " чанков", x, y + 22, color, true);
+        event.getGuiGraphics().drawString(mc.font, getStatusLine(), x, y + 33, color, true);
+        event.getGuiGraphics().drawString(mc.font, "F7: HUD | F8: авто", x, y + 44, color, true);
+    }
+
+    @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
             serverTickStartNanos = System.nanoTime();
@@ -98,12 +113,6 @@ public final class AdaptiveClientTuner {
                     ? tickMs
                     : (smoothedServerMs * 0.8f) + (tickMs * 0.2f);
         }
-    }
-
-    private static void updateIntegratedServerTelemetry(Minecraft mc) {
-        MinecraftServer server = mc.getSingleplayerServer();
-        if (server == null || smoothedServerMs < 0.0f) return;
-        // The server tick timer is diagnostic only; it never changes world or server settings.
     }
 
     private static void applySafeBaseline(Minecraft mc) {
@@ -167,7 +176,7 @@ public final class AdaptiveClientTuner {
         String tick = lastServerTickMs >= 0.0f
                 ? String.format(java.util.Locale.ROOT, "%.1f ms", lastServerTickMs)
                 : "н/д";
-        return "FPS avg: " + fps + " | серверный тик: " + tick + " | сглаж.: " + server;
+        return "FPS avg: " + fps + " | серверный тик: " + tick + " | средний тик: " + server;
     }
 
     public static String getStatusLine() {
