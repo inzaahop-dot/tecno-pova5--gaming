@@ -94,11 +94,10 @@ public final class AdaptiveClientTuner {
         int x = 8;
         int y = 8;
         int color = 0xFFFFFF;
-        event.getGuiGraphics().drawString(mc.font, "POVA5 Optimizer 1.3.0", x, y, color, true);
-        event.getGuiGraphics().drawString(mc.font, "FPS: " + mc.getFps() + " | " + getHudLine(), x, y + 11, color, true);
-        event.getGuiGraphics().drawString(mc.font, "Прорисовка: " + mc.options.renderDistance().get() + " чанков", x, y + 22, color, true);
-        event.getGuiGraphics().drawString(mc.font, getStatusLine(), x, y + 33, color, true);
-        event.getGuiGraphics().drawString(mc.font, "F7: HUD | F8: авто", x, y + 44, color, true);
+        event.getGuiGraphics().drawString(mc.font, "FPS: " + mc.getFps() + " | " + getHudLine(), x, y, color, true);
+        event.getGuiGraphics().drawString(mc.font, "Прорисовка: " + mc.options.renderDistance().get() + " чанков", x, y + 11, color, true);
+        event.getGuiGraphics().drawString(mc.font, getStatusLine(), x, y + 22, color, true);
+        event.getGuiGraphics().drawString(mc.font, "F7: HUD | F8: авто", x, y + 33, color, true);
     }
 
     @SubscribeEvent
