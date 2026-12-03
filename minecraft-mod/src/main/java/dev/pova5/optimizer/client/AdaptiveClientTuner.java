@@ -26,7 +26,7 @@ public final class AdaptiveClientTuner {
     private static String lastAction = "Ожидание мира";
 
     private static final int MIN_RENDER_DISTANCE = 5;
-    private static final int MAX_RENDER_DISTANCE = 8;
+    private static final int MAX_RENDER_DISTANCE = 6;
     private static final int SAMPLE_INTERVAL_TICKS = 20;
     private static final int CHANGE_COOLDOWN_TICKS = 200;
 
@@ -102,8 +102,6 @@ public final class AdaptiveClientTuner {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
-        // Only report the integrated single-player server. Dedicated-server timings
-        // are unrelated to this client's local world performance.
         if (!event.getServer().isSingleplayer()) return;
 
         if (event.phase == TickEvent.Phase.START) {
@@ -133,6 +131,13 @@ public final class AdaptiveClientTuner {
         }
 
         int current = mc.options.renderDistance().get();
+        if (current > MAX_RENDER_DISTANCE) {
+            mc.options.renderDistance().set(MAX_RENDER_DISTANCE);
+            mc.options.save();
+            current = MAX_RENDER_DISTANCE;
+            lastAction = "Дальность ограничена 6 чанками";
+        }
+
         if (fps < 35.0f) {
             lowFpsWindows++;
             highFpsWindows = 0;
