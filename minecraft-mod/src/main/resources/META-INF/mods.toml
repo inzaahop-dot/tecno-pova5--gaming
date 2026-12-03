@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="pova5optimizer"
-version="1.1.0"
+version="1.2.0"
 displayName="POVA5 Ultimate Optimizer"
 authors="inzaahop-dot"
-description='''Client-side adaptive performance settings and live HUD for Minecraft 1.20.1 Forge.'''
+description='''Client-side adaptive performance tuning, persistent HUD controls and integrated-server tick telemetry for Minecraft 1.20.1 Forge.'''
 
 [[dependencies.pova5optimizer]]
 modId="forge"
